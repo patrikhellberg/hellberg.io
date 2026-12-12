@@ -9,12 +9,23 @@ export const experiences: Experience[] = [
       'Working as a software engineer in the growth and aquisition team, optimizing signup and onboarding flows in the Natural Cycles app.',
     roles: [
       {
+        title: 'Senior Software Engineer',
+        start: {
+          year: 2026,
+          month: 3,
+        },
+        end: 'current',
+      },
+      {
         title: 'Software Engineer',
         start: {
           year: 2024,
           month: 3,
         },
-        end: 'current',
+        end: {
+          year: 2026,
+          month: 3,
+        },
       },
     ],
     skills: [
