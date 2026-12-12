@@ -4,15 +4,19 @@ import { Github, Linkedin } from '~/utils/brandIcons'
 
 export const experiences: Experience[] = [
   {
-    title: 'Software Engineer',
     company: 'Natural Cycles',
     description:
       'Working as a software engineer in the growth and aquisition team, optimizing signup and onboarding flows in the Natural Cycles app.',
-    start: {
-      year: 2024,
-      month: 3,
-    },
-    end: 'current',
+    roles: [
+      {
+        title: 'Software Engineer',
+        start: {
+          year: 2024,
+          month: 3,
+        },
+        end: 'current',
+      },
+    ],
     skills: [
       'TypeScript',
       'Angular',
@@ -27,18 +31,22 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    title: 'Frontend developer',
     company: 'SGDS Gruppen AB',
     description:
       'Worked as a frontend developer as a part of a larger team consisting of multiple SCRUM teams. Apart from being a developer I was also the SCRUM-master of the team. The product I was working on was a B2B E-commerce platform.',
-    start: {
-      year: 2022,
-      month: 11,
-    },
-    end: {
-      year: 2024,
-      month: 1,
-    },
+    roles: [
+      {
+        title: 'Frontend developer',
+        start: {
+          year: 2022,
+          month: 11,
+        },
+        end: {
+          year: 2024,
+          month: 1,
+        },
+      },
+    ],
     skills: [
       'Vue',
       'Nuxt',
@@ -55,18 +63,22 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    title: 'Fullstack developer',
     company: 'Bucket Media AB',
-    start: {
-      year: 2020,
-      month: 1,
-    },
-    end: {
-      year: 2022,
-      month: 11,
-    },
     description:
       'Worked as a fullstack developer creating websites and applications for small and medium sized companies. Projects include E-commerce sites, course platforms, administration applications, static websites, CMS driven websites.',
+    roles: [
+      {
+        title: 'Fullstack developer',
+        start: {
+          year: 2020,
+          month: 1,
+        },
+        end: {
+          year: 2022,
+          month: 11,
+        },
+      },
+    ],
     skills: [
       'React',
       'NextJS',

@@ -3,13 +3,15 @@ import { fs2 } from '@naturalcycles/nodejs-lib/fs2'
 import PDFKit from 'pdfkit'
 import { cvLink } from '../app/utils/config.js'
 import { experiences, education, contactItems } from '../app/utils/cvData.js'
-import { dateString } from '../app/utils/date.js'
+import { periodString } from '../app/utils/date.js'
+import { employmentPeriod } from '../app/utils/experience.js'
 
 /**
  pnpm generate-cv-pdf
  */
 
 const OUTPUT_PATH = `./public${cvLink}`
+const ROLE_INDENT = 15
 
 runScript(async () => {
   await createPdf()
@@ -63,16 +65,27 @@ function createPdf(): Promise<void> {
       .text('(References provided on request)')
     doc.moveDown(0.3)
     experiences.forEach((exp) => {
-      doc
-        .fontSize(14)
-        .text(
-          `${exp.title} - ${exp.company}, ${dateString(
-            exp.start,
-          )} - ${dateString(exp.end)}`,
-        )
+      const [newestRole] = exp.roles
+      const hasSeveralRoles = exp.roles.length > 1
+      const heading = hasSeveralRoles
+        ? exp.company
+        : `${newestRole.title} - ${exp.company}`
+      doc.fontSize(14).text(`${heading}, ${employmentPeriod(exp)}`)
       doc.moveDown(0.3)
       doc.fontSize(12).text(exp.description)
       doc.moveDown(0.3)
+      if (hasSeveralRoles) {
+        doc.x += ROLE_INDENT
+        exp.roles.forEach((role) => {
+          doc.text(`${role.title}, ${periodString(role.start, role.end)}`)
+          if (role.description) doc.text(role.description)
+          doc.moveDown(0.3)
+        })
+        doc.x -= ROLE_INDENT
+      } else if (newestRole.description) {
+        doc.text(newestRole.description)
+        doc.moveDown(0.3)
+      }
       doc
         .font('Helvetica-Bold')
         .text('Skills used: ', { continued: true })
