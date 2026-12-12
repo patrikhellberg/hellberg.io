@@ -21,6 +21,9 @@ export const dateString = (yearMonth: YearMonth): string => {
   return `${year} ${months[month - 1]}`
 }
 
+export const periodString = (start: YearMonth, end: YearMonth): string =>
+  `${dateString(start)} - ${dateString(end)}`
+
 export const yearsSinceDate = (start: string) => {
   const startDate = new Date(start)
   const currentDate = new Date()

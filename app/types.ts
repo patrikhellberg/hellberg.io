@@ -7,12 +7,18 @@ export type YearMonth =
     }
   | 'current'
 
-export type Experience = {
+export type Role = {
   title: string
-  company: string
   start: YearMonth
   end: YearMonth
+  description?: string
+}
+
+export type Experience = {
+  company: string
   description: string
+  /** Newest first. */
+  roles: [Role, ...Role[]]
   skills: string[]
 }
 
