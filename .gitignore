@@ -8,3 +8,4 @@
 .netlify/
 todo.md
 public/*.pdf
+.wrangler
