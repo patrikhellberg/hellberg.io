@@ -1,0 +1,19 @@
+// Cloudflare Workers config: an assets-only Worker (no script) that serves the built site.
+// Only CI deploys it (.github/workflows/deploy.yml).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hellberg-io",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./build/client",
+    // Unknown URLs answer 404 with public/404.html.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  // `wrangler dev` (local only) serves on 4001, next to Vite's 4000.
+  "dev": {
+    "port": 4001,
+  },
+}
